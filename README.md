@@ -264,41 +264,38 @@ Add to `ios/Runner/Info.plist`:
 
 ## 🚀 Contributing
 
-We welcome contributions! This project uses:
+We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for detailed information about:
 
+- 🛠️ Development setup and tooling
+- 📋 Coding standards and best practices  
+- 🧪 Testing requirements
+- 📝 Documentation guidelines
+- 🔄 Pull request process
+
+### Quick Start for Contributors
+
+This project uses a monorepo structure with:
 - **Pub Workspaces** for dependency management
 - **Melos** for monorepo tooling
-- **VS Code Workspace** for development
-
-### Development Setup
+- **GitHub Actions** for CI/CD
 
 ```bash
-# Clone the repository
+# Clone and setup
 git clone https://github.com/dip-develop/flutter-simple-location.git
 cd flutter-simple-location
-
-# Initialize workspace
-flutter pub get
-
-# Optional: Bootstrap with melos
-dart pub global activate melos
 melos bootstrap
 
-# Run tests
-melos run test:all
+# Run tests and analysis
+melos run test
+melos run analyze
 ```
 
-### Project Structure
+### Community
 
-```
-flutter_simple_location/
-├── packages/
-│   ├── flutter_simple_location/          # Main API
-│   ├── flutter_simple_location_platform_interface/  # Common interface
-│   └── flutter_simple_location_*/        # Platform implementations
-├── example/                               # Example app
-└── docs/                                 # Documentation
-```
+- 🐛 [Report bugs](https://github.com/dip-develop/flutter-simple-location/issues/new?template=bug_report.yml)
+- ✨ [Request features](https://github.com/dip-develop/flutter-simple-location/issues/new?template=feature_request.yml)  
+- ❓ [Ask questions](https://github.com/dip-develop/flutter-simple-location/issues/new?template=question.yml)
+- 💬 [Discussions](https://github.com/dip-develop/flutter-simple-location/discussions)
 
 ## 📄 License
 
@@ -312,6 +309,6 @@ See [LICENSE](LICENSE) for details.
 
 **Made with ❤️ for the Flutter community**
 
-[🐛 Report Bug](https://github.com/dip-develop/flutter-simple-location/issues) • [✨ Request Feature](https://github.com/dip-develop/flutter-simple-location/issues) • [💬 Discussions](https://github.com/dip-develop/flutter-simple-location/discussions)
+[🐛 Report Bug](https://github.com/dip-develop/flutter-simple-location/issues/new?template=bug_report.yml) • [✨ Request Feature](https://github.com/dip-develop/flutter-simple-location/issues/new?template=feature_request.yml) • [❓ Ask Question](https://github.com/dip-develop/flutter-simple-location/issues/new?template=question.yml) • [💬 Discussions](https://github.com/dip-develop/flutter-simple-location/discussions)
 
 </div>
