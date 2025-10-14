@@ -4,10 +4,10 @@
 
 Flutter Simple Location is currently in **ALPHA** stage. We provide security updates for the following versions:
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 0.1.x-alpha   | :white_check_mark: |
-| < 0.1.0       | :x:                |
+| Version     | Supported          |
+| ----------- | ------------------ |
+| 0.1.x-alpha | :white_check_mark: |
+| < 0.1.0     | :x:                |
 
 ⚠️ **Important**: This project is in alpha development and **not recommended for production use**. Security vulnerabilities in alpha versions will be addressed, but the API may change significantly.
 
@@ -65,21 +65,25 @@ Flutter Simple Location deals with sensitive location data. When using this pack
 ### Platform-Specific Security
 
 #### Android
+
 - Follow Android location permission best practices
 - Be aware of background location restrictions
 - Consider using foreground services for continuous location tracking
 
 #### iOS
+
 - Follow iOS location permission best practices
 - Handle privacy prompts appropriately
 - Be aware of App Store privacy requirements
 
 #### Web
+
 - Location API requires HTTPS in production
 - Handle user permission denials gracefully
 - Be aware of browser security restrictions
 
 #### Desktop (Linux, macOS, Windows)
+
 - Follow platform-specific location permission models
 - Consider privacy implications of desktop location access
 

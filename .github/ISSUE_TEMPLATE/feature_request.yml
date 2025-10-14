@@ -7,9 +7,9 @@ body:
     attributes:
       value: |
         Thank you for suggesting a new feature! Please fill out the sections below.
-        
+
         ⚠️ **Important**: This is an ALPHA version project - not ready for production use.
-        
+
         📝 **Note**: flutter_simple_location focuses on core location functionality only. We integrate with specialized packages rather than duplicating functionality:
         - For permissions: use `permission_handler`
         - For background tasks: use `workmanager`, `background_fetch`, or `flutter_foreground_task`

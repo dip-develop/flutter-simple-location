@@ -92,18 +92,21 @@ flutter_simple_location/
 ### Project Philosophy
 
 Flutter Simple Location is designed to be:
+
 - **Focused**: Core GPS/location functionality only
 - **Integrated**: Works with specialized packages rather than duplicating functionality
 - **Simple**: Clean, minimal API surface
 - **Reliable**: Consistent behavior across platforms
 
 **We integrate with, rather than replace:**
+
 - `permission_handler` for permissions
 - `workmanager`, `background_fetch`, `flutter_foreground_task` for background tasks
 
 ### Types of Contributions
 
 We welcome:
+
 - 🐛 **Bug fixes**
 - ✨ **New platform support**
 - 📚 **Documentation improvements**
@@ -112,6 +115,7 @@ We welcome:
 - 📱 **Example app enhancements**
 
 We generally **don't accept**:
+
 - Features that duplicate existing specialized packages
 - Breaking changes without strong justification
 - Platform-specific UI components
@@ -121,6 +125,7 @@ We generally **don't accept**:
 ## 🔄 Pull Request Process
 
 1. **Create a feature branch**:
+
    ```bash
    git checkout -b feature/your-feature-name
    ```
@@ -128,6 +133,7 @@ We generally **don't accept**:
 2. **Make your changes** following the coding standards
 
 3. **Test your changes**:
+
    ```bash
    melos run test
    melos run analyze
@@ -136,11 +142,13 @@ We generally **don't accept**:
 4. **Update documentation** if needed
 
 5. **Commit your changes** with clear messages:
+
    ```bash
    git commit -m "feat: add new location accuracy option"
    ```
 
 6. **Push to your fork**:
+
    ```bash
    git push origin feature/your-feature-name
    ```
@@ -207,11 +215,11 @@ melos run test:integration
 void main() {
   group('LocationService', () {
     late LocationService service;
-    
+
     setUp(() {
       service = LocationService();
     });
-    
+
     test('should return current location', () async {
       // Test implementation
     });

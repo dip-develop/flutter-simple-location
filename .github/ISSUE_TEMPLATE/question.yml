@@ -7,9 +7,9 @@ body:
     attributes:
       value: |
         Thank you for your question! Please fill out the sections below.
-        
+
         ⚠️ **Important**: This is an ALPHA version project - not ready for production use.
-        
+
         📚 **Before asking**: Please check the [documentation](https://github.com/DipDev/flutter_simple_location/blob/main/README.md) and existing issues first.
 
   - type: textarea

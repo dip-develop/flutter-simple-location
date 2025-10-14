@@ -7,11 +7,13 @@
 ## 🔗 Related Issue
 
 <!-- Link to the issue this PR addresses -->
+
 Closes #<!-- issue number -->
 
 ## 🧪 Type of Change
 
 <!-- Mark the relevant option with an "x" -->
+
 - [ ] 🐛 Bug fix (non-breaking change that fixes an issue)
 - [ ] ✨ New feature (non-breaking change that adds functionality)
 - [ ] 💥 Breaking change (fix or feature that would cause existing functionality to not work as expected)
@@ -23,13 +25,15 @@ Closes #<!-- issue number -->
 ## 🔄 Changes Made
 
 <!-- Describe the changes you made in detail -->
-- 
-- 
-- 
+
+-
+-
+-
 
 ## 📱 Platforms Affected
 
 <!-- Mark all platforms that are affected by your changes -->
+
 - [ ] Android
 - [ ] iOS
 - [ ] Web
@@ -40,12 +44,14 @@ Closes #<!-- issue number -->
 ## 🧪 Testing
 
 <!-- Describe the tests you ran to verify your changes -->
+
 - [ ] I have tested my changes on the relevant platform(s)
 - [ ] I have added/updated tests that cover my changes
 - [ ] All existing tests pass
 - [ ] New tests pass
 
 **Test Commands:**
+
 ```bash
 # Commands you used to test your changes
 ```
@@ -53,6 +59,7 @@ Closes #<!-- issue number -->
 ## 📚 Documentation
 
 <!-- Mark the relevant options -->
+
 - [ ] I have updated the documentation accordingly
 - [ ] I have updated the CHANGELOG.md
 - [ ] No documentation changes needed
@@ -60,6 +67,7 @@ Closes #<!-- issue number -->
 ## ✅ Checklist
 
 <!-- Mark the relevant options with an "x" -->
+
 - [ ] I have read the [CONTRIBUTING.md](../CONTRIBUTING.md) guidelines
 - [ ] My code follows the project's style guidelines
 - [ ] I have performed a self-review of my code
