@@ -1,0 +1,117 @@
+name: flutter_simple_location
+repository: https://github.com/dip-develop/flutter-simple-location
+
+packages:
+  - packages/**
+
+command:
+  version:
+    # Generate commit links in package changelogs
+    linkToCommits: true
+    # Only allow versioning to happen on main branch
+    branch: main
+    # Additionally build a changelog at the root of the workspace
+    workspaceChangelog: true
+    # Automatically update dependencies when versioning
+    updateGitTagRefs: true
+
+  bootstrap:
+    # Use pub workspaces with melos integration
+    usePubspecOverrides: false
+    # Enable workspace support
+    runPubGetInParallel: false
+
+scripts:
+  analyze:
+    run: |
+      melos exec -c 5 -- \
+        dart analyze . --fatal-infos
+    description: |
+      Run `dart analyze` in all packages.
+       - Note: you can also rely on your IDEs Dart Analysis / Issues window.
+
+  check-format:
+    run: |
+      melos exec -c 5 -- \
+        dart format --set-exit-if-changed .
+    description: |
+      Run `dart format` checks for all packages.
+
+  format:
+    run: |
+      melos exec -c 5 -- \
+        dart format .
+    description: |
+      Run `dart format` for all packages.
+
+  get:all:
+    run: |
+      melos exec -c 5 -- \
+        flutter pub get
+    description: Run `flutter pub get` in all packages.
+
+  test:all:
+    run: |
+      melos exec -c 6 --fail-fast -- \
+        flutter test --coverage --test-randomize-ordering-seed random
+    description: Run all Flutter tests for this project.
+
+  test:unit:
+    run: |
+      melos exec -c 6 --fail-fast --scope="*test*" -- \
+        flutter test --coverage --test-randomize-ordering-seed random
+    description: Run all Flutter unit tests in this project.
+
+  coverage:
+    run: |
+      melos exec --file-exists=coverage/lcov.info -- \
+        genhtml coverage/lcov.info --output-directory=coverage/
+    description: Generate HTML coverage report for packages with tests.
+
+  clean:all:
+    run: |
+      melos exec -c 5 -- \
+        flutter clean
+    description: Clean things very deeply, can be used to establish "pristine checkout" status.
+
+  build:all:
+    run: |
+      melos exec -c 1 --depends-on="flutter" --no-flutter-plugins -- \
+        flutter packages pub run build_runner build --delete-conflicting-outputs
+    description: Build all generated files for Dart packages in this project.
+
+  watch:all:
+    run: |
+      melos exec -c 1 --depends-on="flutter" --no-flutter-plugins -- \
+        flutter packages pub run build_runner watch --delete-conflicting-outputs
+    description: Watch all generated files for Dart packages in this project.
+
+  upgrade:
+    run: |
+      melos exec -c 5 -- \
+        flutter pub upgrade
+    description: Run `flutter pub upgrade` in all packages.
+
+  lint:
+    run: |
+      melos exec -c 1 -- \
+        dart run custom_lint
+    description: Run `custom_lint` in all packages.
+
+  fix:
+    run: |
+      melos exec -c 5 -- \
+        dart fix --apply
+    description: Run `dart fix --apply` in all packages.
+
+  format:check:
+    run: |
+      melos exec -c 5 -- \
+        dart format --set-exit-if-changed .
+    description: Check if all packages are formatted correctly.
+
+  test:
+    run: |
+      melos exec -c 6 --fail-fast -- \
+        flutter test --test-randomize-ordering-seed random
+    description: Run all Flutter tests for this project.

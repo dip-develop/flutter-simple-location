@@ -1,0 +1,76 @@
+name: ❓ Question
+description: Ask a question about flutter_simple_location
+title: "[QUESTION] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for your question! Please fill out the sections below.
+        
+        ⚠️ **Important**: This is an ALPHA version project - not ready for production use.
+        
+        📚 **Before asking**: Please check the [documentation](https://github.com/DipDev/flutter_simple_location/blob/main/README.md) and existing issues first.
+
+  - type: textarea
+    id: question
+    attributes:
+      label: ❓ Your Question
+      description: What would you like to know?
+      placeholder: Please describe your question clearly...
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: 📋 Context
+      description: What are you trying to accomplish?
+      placeholder: Describe what you're working on and what you're trying to achieve...
+    validations:
+      required: true
+
+  - type: textarea
+    id: attempted-solutions
+    attributes:
+      label: 🔍 What Have You Tried?
+      description: What solutions have you already attempted?
+      placeholder: Describe what you've already tried...
+
+  - type: input
+    id: version
+    attributes:
+      label: Flutter Simple Location Version
+      description: What version of flutter_simple_location are you using?
+      placeholder: e.g., 0.1.0-alpha.1
+
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Platform(s)
+      description: Which platforms are you working with?
+      options:
+        - label: Android
+        - label: iOS
+        - label: Web
+        - label: Linux
+        - label: macOS
+        - label: Windows
+
+  - type: textarea
+    id: code-sample
+    attributes:
+      label: 💻 Relevant Code (Optional)
+      description: Share any relevant code that might help us understand your question
+      placeholder: |
+        ```dart
+        // Your code here
+        ```
+      render: dart
+
+  - type: textarea
+    id: additional-info
+    attributes:
+      label: 📝 Additional Information
+      description: Any other information that might be helpful
+      placeholder: Any additional context or information...

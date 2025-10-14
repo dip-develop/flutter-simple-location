@@ -1,0 +1,24 @@
+name: flutter_simple_location_workspace
+description: 🌍 Modern Flutter plugin workspace for GPS and location services. Monorepo with federated plugin architecture, focusing on core functionality and seamless integration.
+
+environment:
+  sdk: ^3.9.2
+  flutter: ">=3.32.0"
+
+# Pub workspace configuration
+workspace:
+  - packages/flutter_simple_location
+  - packages/flutter_simple_location_platform_interface
+  - packages/flutter_simple_location_android
+  - packages/flutter_simple_location_ios
+  - packages/flutter_simple_location_web
+  - packages/flutter_simple_location_linux
+  - packages/flutter_simple_location_macos
+  - packages/flutter_simple_location_windows
+  - example
+
+dev_dependencies:
+  melos: ^7.1.1
+  flutter_lints: ^6.0.0
+
+publish_to: "none"

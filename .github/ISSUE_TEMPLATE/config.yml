@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 💬 GitHub Discussions
+    url: https://github.com/dip-develop/flutter-simple-location/discussions
+    about: Ask questions and discuss with the community
+  - name: 📚 Documentation
+    url: https://github.com/dip-develop/flutter-simple-location#readme
+    about: Check our comprehensive documentation
+  - name: 🔍 Search Issues
+    url: https://github.com/dip-develop/flutter-simple-location/issues
+    about: Search existing issues before creating a new one

@@ -1,0 +1,116 @@
+name: 🐛 Bug Report
+description: Create a report to help us improve flutter_simple_location
+title: "[BUG] "
+labels: ["bug", "triage-needed"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for taking the time to report a bug! Please fill out the sections below.
+        
+        ⚠️ **Important**: This is an ALPHA version project - not ready for production use.
+
+  - type: textarea
+    id: bug-description
+    attributes:
+      label: 🐛 Bug Description
+      description: A clear and concise description of what the bug is
+      placeholder: Describe the bug...
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: 🔄 Steps to Reproduce
+      description: Steps to reproduce the behavior
+      placeholder: |
+        1. Go to '...'
+        2. Click on '...'
+        3. Scroll down to '...'
+        4. See error
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: ✅ Expected Behavior
+      description: A clear and concise description of what you expected to happen
+      placeholder: What should have happened?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: ❌ Actual Behavior
+      description: A clear and concise description of what actually happened
+      placeholder: What actually happened?
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: Flutter Simple Location Version
+      description: What version of flutter_simple_location are you using?
+      placeholder: e.g., 0.1.0-alpha.1
+    validations:
+      required: true
+
+  - type: textarea
+    id: flutter-version
+    attributes:
+      label: Flutter Version
+      description: Output of `flutter --version`
+      placeholder: Paste the output of `flutter --version` here
+      render: shell
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Platform(s)
+      description: Which platforms are affected?
+      options:
+        - label: Android
+        - label: iOS
+        - label: Web
+        - label: Linux
+        - label: macOS
+        - label: Windows
+
+  - type: input
+    id: device-os
+    attributes:
+      label: Device/OS Version
+      description: What device and OS version are you using?
+      placeholder: e.g., iPhone 15 Pro iOS 17.0, Android 14, Chrome 120, Windows 11
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 📋 Logs/Stack Trace
+      description: Please provide any relevant logs or stack traces
+      placeholder: Paste logs or stack traces here
+      render: shell
+
+  - type: textarea
+    id: code-sample
+    attributes:
+      label: 💻 Code Sample
+      description: Please provide a minimal code sample that reproduces the issue
+      placeholder: |
+        ```dart
+        // Your code here
+        ```
+      render: dart
+
+  - type: textarea
+    id: additional-context
+    attributes:
+      label: 📝 Additional Context
+      description: Add any other context about the problem here
+      placeholder: Any additional information that might be helpful

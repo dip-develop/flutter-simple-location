@@ -1,0 +1,25 @@
+name: flutter_simple_location_platform_interface
+description: Platform interface for flutter_simple_location plugin. Defines the common API for GPS and location services across all platforms.
+version: 0.1.0-alpha.1
+homepage: https://github.com/dip-develop/flutter-simple-location
+repository: https://github.com/dip-develop/flutter-simple-location
+issue_tracker: https://github.com/dip-develop/flutter-simple-location/issues
+documentation: https://github.com/dip-develop/flutter-simple-location#readme
+license: MIT
+
+resolution: workspace
+
+environment:
+  sdk: ^3.9.2
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  plugin_platform_interface: ^2.1.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+#flutter:
