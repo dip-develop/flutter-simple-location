@@ -19,12 +19,27 @@ void main() {
       );
 
       expect(
+        () => platform.getLastKnownLocation(),
+        throwsA(isA<UnimplementedError>()),
+      );
+
+      expect(
         () => platform.getLocationStream(),
         throwsA(isA<UnimplementedError>()),
       );
 
       expect(
+        () => platform.onLocationChanged(),
+        throwsA(isA<UnimplementedError>()),
+      );
+
+      expect(
         () => platform.isLocationServiceEnabled(),
+        throwsA(isA<UnimplementedError>()),
+      );
+
+      expect(
+        () => platform.isMockModeEnabled(),
         throwsA(isA<UnimplementedError>()),
       );
     });
@@ -63,7 +78,7 @@ void main() {
 
   group('LocationSettings', () {
     test('can be created with default values', () {
-      const settings = LocationSettings();
+      final settings = LocationSettings();
       expect(settings.accuracy, LocationAccuracy.high);
       expect(settings.timeLimit, 30);
       expect(settings.distanceFilter, isNull);

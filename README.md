@@ -267,7 +267,7 @@ Add to `ios/Runner/Info.plist`:
 We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.md) for detailed information about:
 
 - 🛠️ Development setup and tooling
-- 📋 Coding standards and best practices  
+- 📋 Coding standards and best practices
 - 🧪 Testing requirements
 - 📝 Documentation guidelines
 - 🔄 Pull request process
@@ -275,6 +275,7 @@ We welcome contributions! Please see our [Contributing Guidelines](CONTRIBUTING.
 ### Quick Start for Contributors
 
 This project uses a monorepo structure with:
+
 - **Pub Workspaces** for dependency management
 - **Melos** for monorepo tooling
 - **GitHub Actions** for CI/CD
@@ -293,7 +294,7 @@ melos run analyze
 ### Community
 
 - 🐛 [Report bugs](https://github.com/dip-develop/flutter-simple-location/issues/new?template=bug_report.yml)
-- ✨ [Request features](https://github.com/dip-develop/flutter-simple-location/issues/new?template=feature_request.yml)  
+- ✨ [Request features](https://github.com/dip-develop/flutter-simple-location/issues/new?template=feature_request.yml)
 - ❓ [Ask questions](https://github.com/dip-develop/flutter-simple-location/issues/new?template=question.yml)
 - 💬 [Discussions](https://github.com/dip-develop/flutter-simple-location/discussions)
 

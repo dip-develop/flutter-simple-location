@@ -1,3 +1,7 @@
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, defaultTargetPlatform, kIsWeb;
+import 'package:flutter_simple_location_android/flutter_simple_location_android.dart'
+    as android_impl;
 import 'package:flutter_simple_location_platform_interface/flutter_simple_location_platform_interface.dart';
 
 export 'package:flutter_simple_location_platform_interface/flutter_simple_location_platform_interface.dart'
@@ -25,13 +29,26 @@ class FlutterSimpleLocation {
   /// ```dart
   /// final location = await FlutterSimpleLocation.getCurrentLocation(
   ///   settings: LocationSettings(
-  ///     accuracy: LocationAccuracy.high,
-  ///     timeLimit: 15,
+  ///     (builder) => builder
+  ///       ..accuracy = LocationAccuracy.high
+  ///       ..timeLimit = 15,
   ///   ),
   /// );
   /// ```
   static Future<LocationData> getCurrentLocation({LocationSettings? settings}) {
+    _ensureInitialized();
     return FlutterSimpleLocationPlatform.instance.getCurrentLocation(
+      settings: settings,
+    );
+  }
+
+  /// Returns the most recent cached location if one is available on the
+  /// platform. When no cached reading exists, `null` is returned.
+  static Future<LocationData?> getLastKnownLocation({
+    LocationSettings? settings,
+  }) {
+    _ensureInitialized();
+    return FlutterSimpleLocationPlatform.instance.getLastKnownLocation(
       settings: settings,
     );
   }
@@ -50,7 +67,9 @@ class FlutterSimpleLocation {
   /// Example:
   /// ```dart
   /// final locationStream = FlutterSimpleLocation.getLocationStream(
-  ///   settings: LocationSettings(accuracy: LocationAccuracy.high),
+  ///   settings: LocationSettings(
+  ///     (builder) => builder..accuracy = LocationAccuracy.high,
+  ///   ),
   ///   interval: Duration(seconds: 10),
   /// );
   ///
@@ -62,7 +81,21 @@ class FlutterSimpleLocation {
     LocationSettings? settings,
     Duration interval = const Duration(seconds: 5),
   }) {
+    _ensureInitialized();
     return FlutterSimpleLocationPlatform.instance.getLocationStream(
+      settings: settings,
+      interval: interval,
+    );
+  }
+
+  /// Subscribes to the platform's native location change stream. Updates are
+  /// pushed as soon as the underlying provider reports them.
+  static Stream<LocationData> onLocationChanged({
+    LocationSettings? settings,
+    Duration interval = const Duration(seconds: 5),
+  }) {
+    _ensureInitialized();
+    return FlutterSimpleLocationPlatform.instance.onLocationChanged(
       settings: settings,
       interval: interval,
     );
@@ -72,6 +105,29 @@ class FlutterSimpleLocation {
   ///
   /// Returns `true` if location services are enabled, `false` otherwise.
   static Future<bool> isLocationServiceEnabled() {
+    _ensureInitialized();
     return FlutterSimpleLocationPlatform.instance.isLocationServiceEnabled();
   }
+
+  /// Indicates whether the platform is currently operating in mock/location
+  /// test mode.
+  static Future<bool> isMockModeEnabled() {
+    _ensureInitialized();
+    return FlutterSimpleLocationPlatform.instance.isMockModeEnabled();
+  }
+}
+
+bool _initialized = false;
+
+void _ensureInitialized() {
+  if (_initialized || !FlutterSimpleLocationPlatform.isPlaceholderInstance) {
+    _initialized = true;
+    return;
+  }
+
+  if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) {
+    android_impl.FlutterSimpleLocationAndroid.registerWith();
+  }
+
+  _initialized = true;
 }

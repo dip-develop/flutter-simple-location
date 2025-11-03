@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_simple_location/flutter_simple_location.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 void main() {
   runApp(const MainApp());
@@ -34,7 +35,15 @@ class _LocationScreenState extends State<LocationScreen> {
   @override
   void initState() {
     super.initState();
-    _checkLocationServiceStatus();
+    _initializeLocation();
+  }
+
+  Future<void> _initializeLocation() async {
+    if (!await Permission.location.serviceStatus.isEnabled) {}
+
+    if (!await Permission.location.isGranted) {
+      await Permission.location.request();
+    }
   }
 
   Future<void> _checkLocationServiceStatus() async {
@@ -69,7 +78,35 @@ class _LocationScreenState extends State<LocationScreen> {
 
     try {
       final location = await FlutterSimpleLocation.getCurrentLocation(
-        settings: const LocationSettings(accuracy: LocationAccuracy.high),
+        settings: LocationSettings(
+          (builder) => builder..accuracy = LocationAccuracy.high,
+        ),
+      );
+
+      setState(() {
+        _currentLocation = location;
+        _statusMessage = 'Location retrieved successfully';
+      });
+    } catch (e) {
+      setState(() {
+        _statusMessage = 'Error: $e';
+      });
+    } finally {
+      setState(() => _isLoading = false);
+    }
+  }
+
+  Future<void> _getLastKnownLocation() async {
+    setState(() {
+      _isLoading = true;
+      _statusMessage = 'Getting know location...';
+    });
+
+    try {
+      final location = await FlutterSimpleLocation.getLastKnownLocation(
+        settings: LocationSettings(
+          (builder) => builder..accuracy = LocationAccuracy.high,
+        ),
       );
 
       setState(() {
@@ -149,9 +186,15 @@ class _LocationScreenState extends State<LocationScreen> {
             ),
             const SizedBox(height: 8),
             ElevatedButton(
-              onPressed: _isLoading ? null : _getCurrentLocation,
-              child: const Text('Get Location'),
+              onPressed: _isLoading ? null : _getLastKnownLocation,
+              child: const Text('Get Last Khown Location'),
             ),
+            const SizedBox(height: 8),
+            ElevatedButton(
+              onPressed: _isLoading ? null : _getCurrentLocation,
+              child: const Text('Get Curent Location'),
+            ),
+
             if (_isLoading) const Center(child: CircularProgressIndicator()),
             const SizedBox(height: 16),
             const Card(

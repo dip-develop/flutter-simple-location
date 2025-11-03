@@ -24,6 +24,8 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  mockito: ^5.4.4
+  build_runner: ^2.4.12
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -45,6 +47,7 @@ flutter:
       android:
         package: dev.dip.flutter_simple_location_android
         pluginClass: FlutterSimpleLocationAndroidPlugin
+        dartPluginClass: FlutterSimpleLocationAndroid
 
   # To add assets to your plugin package, add an assets section, like this:
   # assets:
