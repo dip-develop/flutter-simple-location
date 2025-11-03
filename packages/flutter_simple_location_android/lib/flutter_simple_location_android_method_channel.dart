@@ -81,14 +81,6 @@ class MethodChannelFlutterSimpleLocationAndroid {
     LocationSettings? settings,
     Duration interval = const Duration(seconds: 5),
   }) {
-    return onLocationChanged(settings: settings, interval: interval);
-  }
-
-  /// Subscribes to the native location change stream via an event channel.
-  Stream<LocationData> onLocationChanged({
-    LocationSettings? settings,
-    Duration interval = const Duration(seconds: 5),
-  }) {
     final arguments = _buildArguments(settings: settings, interval: interval);
 
     return _eventChannel.receiveBroadcastStream(arguments).map<LocationData>((
@@ -163,22 +155,31 @@ class MethodChannelFlutterSimpleLocationAndroid {
 
   /// Parses location data from the native platform response.
   LocationData _parseLocationData(Map<dynamic, dynamic> data) {
+    final latitude = (data['latitude'] as num).toDouble();
+    final longitude = (data['longitude'] as num).toDouble();
+    final accuracyValue = data['accuracy'];
+    final altitudeValue = data['altitude'];
+    final headingValue = data['heading'];
+    final speedValue = data['speed'];
+    final timestampValue = DateTime.fromMillisecondsSinceEpoch(
+      (data['timestamp'] as num).toInt(),
+    );
+
     return LocationData(
-      latitude: (data['latitude'] as num).toDouble(),
-      longitude: (data['longitude'] as num).toDouble(),
-      accuracy: data['accuracy'] != null
-          ? (data['accuracy'] as num).toDouble()
-          : null,
-      altitude: data['altitude'] != null
-          ? (data['altitude'] as num).toDouble()
-          : null,
-      heading: data['heading'] != null
-          ? (data['heading'] as num).toDouble()
-          : null,
-      speed: data['speed'] != null ? (data['speed'] as num).toDouble() : null,
-      timestamp: DateTime.fromMillisecondsSinceEpoch(
-        (data['timestamp'] as num).toInt(),
-      ),
+      (builder) => builder
+        ..latitude = latitude
+        ..longitude = longitude
+        ..timestamp = timestampValue
+        ..accuracy = accuracyValue != null
+            ? (accuracyValue as num).toDouble()
+            : null
+        ..altitude = altitudeValue != null
+            ? (altitudeValue as num).toDouble()
+            : null
+        ..heading = headingValue != null
+            ? (headingValue as num).toDouble()
+            : null
+        ..speed = speedValue != null ? (speedValue as num).toDouble() : null,
     );
   }
 

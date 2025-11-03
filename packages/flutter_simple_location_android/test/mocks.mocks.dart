@@ -183,20 +183,6 @@ class MockFlutterSimpleLocationPlatform extends _i1.Mock
           as _i7.Stream<_i4.LocationData>);
 
   @override
-  _i7.Stream<_i4.LocationData> onLocationChanged({
-    _i4.LocationSettings? settings,
-    Duration? interval = const Duration(seconds: 5),
-  }) =>
-      (super.noSuchMethod(
-            Invocation.method(#onLocationChanged, [], {
-              #settings: settings,
-              #interval: interval,
-            }),
-            returnValue: _i7.Stream<_i4.LocationData>.empty(),
-          )
-          as _i7.Stream<_i4.LocationData>);
-
-  @override
   _i7.Future<bool> isLocationServiceEnabled() =>
       (super.noSuchMethod(
             Invocation.method(#isLocationServiceEnabled, []),
@@ -278,20 +264,6 @@ class MockMethodChannelFlutterSimpleLocationAndroid extends _i1.Mock
   }) =>
       (super.noSuchMethod(
             Invocation.method(#getLocationStream, [], {
-              #settings: settings,
-              #interval: interval,
-            }),
-            returnValue: _i7.Stream<_i4.LocationData>.empty(),
-          )
-          as _i7.Stream<_i4.LocationData>);
-
-  @override
-  _i7.Stream<_i4.LocationData> onLocationChanged({
-    _i4.LocationSettings? settings,
-    Duration? interval = const Duration(seconds: 5),
-  }) =>
-      (super.noSuchMethod(
-            Invocation.method(#onLocationChanged, [], {
               #settings: settings,
               #interval: interval,
             }),

@@ -29,11 +29,6 @@ void main() {
       );
 
       expect(
-        () => platform.onLocationChanged(),
-        throwsA(isA<UnimplementedError>()),
-      );
-
-      expect(
         () => platform.isLocationServiceEnabled(),
         throwsA(isA<UnimplementedError>()),
       );
@@ -49,9 +44,10 @@ void main() {
     test('can be created with required fields', () {
       final timestamp = DateTime.now();
       final location = LocationData(
-        latitude: 37.7749,
-        longitude: -122.4194,
-        timestamp: timestamp,
+        (builder) => builder
+          ..latitude = 37.7749
+          ..longitude = -122.4194
+          ..timestamp = timestamp,
       );
 
       expect(location.latitude, 37.7749);

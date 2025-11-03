@@ -142,7 +142,7 @@ void main() {
     });
 
     group('location streams', () {
-      test('onLocationChanged returns stream of LocationData', () async {
+      test('getLocationStream returns stream of LocationData', () async {
         // Arrange
         final timestamp = DateTime.now().millisecondsSinceEpoch;
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
@@ -180,7 +180,7 @@ void main() {
 
         // Act
         final location = await platform
-            .onLocationChanged(interval: const Duration(milliseconds: 100))
+            .getLocationStream(interval: const Duration(milliseconds: 100))
             .first;
 
         // Assert
@@ -243,7 +243,7 @@ void main() {
         expect(locations.last.latitude, 11);
       });
 
-      test('onLocationChanged surfaces errors', () async {
+      test('getLocationStream surfaces errors', () async {
         // Arrange
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
             .setMockMessageHandler(eventChannel.name, (
@@ -274,7 +274,7 @@ void main() {
             });
 
         // Act
-        final stream = platform.onLocationChanged();
+        final stream = platform.getLocationStream();
 
         // Assert
         await expectLater(

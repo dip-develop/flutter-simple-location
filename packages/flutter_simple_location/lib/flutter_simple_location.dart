@@ -88,19 +88,6 @@ class FlutterSimpleLocation {
     );
   }
 
-  /// Subscribes to the platform's native location change stream. Updates are
-  /// pushed as soon as the underlying provider reports them.
-  static Stream<LocationData> onLocationChanged({
-    LocationSettings? settings,
-    Duration interval = const Duration(seconds: 5),
-  }) {
-    _ensureInitialized();
-    return FlutterSimpleLocationPlatform.instance.onLocationChanged(
-      settings: settings,
-      interval: interval,
-    );
-  }
-
   /// Checks if location services are enabled on the device.
   ///
   /// Returns `true` if location services are enabled, `false` otherwise.

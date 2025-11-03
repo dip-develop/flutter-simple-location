@@ -41,17 +41,6 @@ class FlutterSimpleLocationAndroid extends FlutterSimpleLocationPlatform {
   }
 
   @override
-  Stream<LocationData> onLocationChanged({
-    LocationSettings? settings,
-    Duration interval = const Duration(seconds: 5),
-  }) {
-    return _methodChannel.onLocationChanged(
-      settings: settings,
-      interval: interval,
-    );
-  }
-
-  @override
   Future<bool> isLocationServiceEnabled() {
     return _methodChannel.isLocationServiceEnabled();
   }

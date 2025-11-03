@@ -1,65 +1,67 @@
+import 'package:built_value/built_value.dart';
+import 'package:built_value/serializer.dart';
+
+import 'serializers.dart';
+
+part 'location_data.g.dart';
+
 /// Represents location data returned by the platform.
-class LocationData {
-  const LocationData({
-    required this.latitude,
-    required this.longitude,
-    this.accuracy,
-    this.altitude,
-    this.heading,
-    this.speed,
-    required this.timestamp,
-  });
+abstract class LocationData
+    implements Built<LocationData, LocationDataBuilder> {
+  /// Creates [LocationData] instances.
+  factory LocationData([void Function(LocationDataBuilder) updates]) =
+      _$LocationData;
+
+  /// Internal constructor.
+  LocationData._();
 
   /// The latitude of the location in degrees.
-  final double latitude;
+  double get latitude;
 
   /// The longitude of the location in degrees.
-  final double longitude;
+  double get longitude;
 
   /// The accuracy of the location in meters.
-  final double? accuracy;
+  double? get accuracy;
 
   /// The altitude of the location in meters.
-  final double? altitude;
+  double? get altitude;
 
   /// The heading of the device in degrees.
-  final double? heading;
+  double? get heading;
 
   /// The speed of the device in meters per second.
-  final double? speed;
+  double? get speed;
 
   /// The timestamp when the location was obtained.
-  final DateTime timestamp;
+  DateTime get timestamp;
 
-  @override
-  String toString() {
-    return 'LocationData(latitude: $latitude, longitude: $longitude, '
-        'accuracy: $accuracy, altitude: $altitude, heading: $heading, '
-        'speed: $speed, timestamp: $timestamp)';
+  /// Serializer for wire encoding.
+  static Serializer<LocationData> get serializer => _$locationDataSerializer;
+
+  /// Converts this model to a JSON-compatible map using the standard
+  /// serializers configuration.
+  Map<String, dynamic> toJson() {
+    final utcFriendly = rebuild(
+      (builder) => builder..timestamp = timestamp.toUtc(),
+    );
+
+    return standardSerializers.serializeWith(
+          LocationData.serializer,
+          utcFriendly,
+        )
+        as Map<String, dynamic>;
   }
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        other is LocationData &&
-            runtimeType == other.runtimeType &&
-            latitude == other.latitude &&
-            longitude == other.longitude &&
-            accuracy == other.accuracy &&
-            altitude == other.altitude &&
-            heading == other.heading &&
-            speed == other.speed &&
-            timestamp == other.timestamp;
-  }
+  /// Builds a [LocationData] instance from a JSON map produced by [toJson].
+  static LocationData fromJson(Map<String, dynamic> json) {
+    final deserialized = standardSerializers.deserializeWith(
+      LocationData.serializer,
+      json,
+    )!;
 
-  @override
-  int get hashCode {
-    return latitude.hashCode ^
-        longitude.hashCode ^
-        accuracy.hashCode ^
-        altitude.hashCode ^
-        heading.hashCode ^
-        speed.hashCode ^
-        timestamp.hashCode;
+    return deserialized.rebuild(
+      (builder) => builder..timestamp = deserialized.timestamp.toLocal(),
+    );
   }
 }

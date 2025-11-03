@@ -47,9 +47,10 @@ void main() {
     test('getCurrentLocation delegates to method channel', () async {
       // Arrange
       final expectedLocation = LocationData(
-        latitude: 37.4219983,
-        longitude: -122.084,
-        timestamp: DateTime.now(),
+        (builder) => builder
+          ..latitude = 37.4219983
+          ..longitude = -122.084
+          ..timestamp = DateTime.now(),
       );
 
       when(
@@ -75,9 +76,10 @@ void main() {
           ..distanceFilter = 10.0,
       );
       final expectedLocation = LocationData(
-        latitude: 37.4219983,
-        longitude: -122.084,
-        timestamp: DateTime.now(),
+        (builder) => builder
+          ..latitude = 37.4219983
+          ..longitude = -122.084
+          ..timestamp = DateTime.now(),
       );
 
       when(
@@ -97,9 +99,10 @@ void main() {
     test('getLastKnownLocation delegates to method channel', () async {
       // Arrange
       final expectedLocation = LocationData(
-        latitude: 10,
-        longitude: 20,
-        timestamp: DateTime.now(),
+        (builder) => builder
+          ..latitude = 10
+          ..longitude = 20
+          ..timestamp = DateTime.now(),
       );
 
       when(
@@ -156,9 +159,10 @@ void main() {
     test('getLocationStream delegates to method channel', () async {
       // Arrange
       final expectedLocation = LocationData(
-        latitude: 37.4219983,
-        longitude: -122.084,
-        timestamp: DateTime.now(),
+        (builder) => builder
+          ..latitude = 37.4219983
+          ..longitude = -122.084
+          ..timestamp = DateTime.now(),
       );
 
       when(
@@ -181,39 +185,6 @@ void main() {
         ),
       ).called(1);
     });
-
-    test(
-      'onLocationChanged delegates to method channel event stream',
-      () async {
-        // Arrange
-        final expectedLocation = LocationData(
-          latitude: 1,
-          longitude: 2,
-          timestamp: DateTime.now(),
-        );
-
-        when(
-          mockMethodChannel.onLocationChanged(
-            settings: anyNamed('settings'),
-            interval: anyNamed('interval'),
-          ),
-        ).thenAnswer((_) => Stream.value(expectedLocation));
-
-        // Act
-        final stream = plugin.onLocationChanged();
-        final result = await stream.first;
-
-        // Assert
-        expect(result, equals(expectedLocation));
-        verify(
-          mockMethodChannel.onLocationChanged(
-            settings: anyNamed('settings'),
-            interval: anyNamed('interval'),
-          ),
-        ).called(1);
-      },
-    );
-
     test('isMockModeEnabled delegates to method channel', () async {
       // Arrange
       when(mockMethodChannel.isMockModeEnabled()).thenAnswer((_) async => true);
@@ -233,9 +204,10 @@ void main() {
       );
       final interval = const Duration(seconds: 10);
       final expectedLocation = LocationData(
-        latitude: 37.4219983,
-        longitude: -122.084,
-        timestamp: DateTime.now(),
+        (builder) => builder
+          ..latitude = 37.4219983
+          ..longitude = -122.084
+          ..timestamp = DateTime.now(),
       );
 
       when(
@@ -274,9 +246,10 @@ void main() {
     test('platform calls are made correctly', () async {
       // Arrange
       final expectedLocation = LocationData(
-        latitude: 37.4219983,
-        longitude: -122.084,
-        timestamp: DateTime.now(),
+        (builder) => builder
+          ..latitude = 37.4219983
+          ..longitude = -122.084
+          ..timestamp = DateTime.now(),
       );
 
       when(
@@ -298,13 +271,6 @@ void main() {
         ),
       ).thenAnswer((_) => Stream.value(expectedLocation));
 
-      when(
-        mockPlatform.onLocationChanged(
-          settings: anyNamed('settings'),
-          interval: anyNamed('interval'),
-        ),
-      ).thenAnswer((_) => Stream.value(expectedLocation));
-
       when(mockPlatform.isMockModeEnabled()).thenAnswer((_) async => false);
 
       // Act & Assert
@@ -321,10 +287,6 @@ void main() {
       final streamLocation = await stream.first;
       expect(streamLocation.latitude, 37.4219983);
 
-      final changeStream = mockPlatform.onLocationChanged();
-      final changeLocation = await changeStream.first;
-      expect(changeLocation.longitude, -122.084);
-
       final isMock = await mockPlatform.isMockModeEnabled();
       expect(isMock, isFalse);
 
@@ -338,12 +300,6 @@ void main() {
       verify(mockPlatform.isLocationServiceEnabled()).called(1);
       verify(
         mockPlatform.getLocationStream(
-          settings: anyNamed('settings'),
-          interval: anyNamed('interval'),
-        ),
-      ).called(1);
-      verify(
-        mockPlatform.onLocationChanged(
           settings: anyNamed('settings'),
           interval: anyNamed('interval'),
         ),

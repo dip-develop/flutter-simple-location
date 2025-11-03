@@ -7,19 +7,22 @@ void main() {
     test('LocationData can be created and compared', () {
       final timestamp = DateTime.now();
       final location1 = LocationData(
-        latitude: 37.7749,
-        longitude: -122.4194,
-        timestamp: timestamp,
+        (builder) => builder
+          ..latitude = 37.7749
+          ..longitude = -122.4194
+          ..timestamp = timestamp,
       );
       final location2 = LocationData(
-        latitude: 37.7749,
-        longitude: -122.4194,
-        timestamp: timestamp,
+        (builder) => builder
+          ..latitude = 37.7749
+          ..longitude = -122.4194
+          ..timestamp = timestamp,
       );
       final location3 = LocationData(
-        latitude: 40.7589,
-        longitude: -73.9851,
-        timestamp: timestamp,
+        (builder) => builder
+          ..latitude = 40.7589
+          ..longitude = -73.9851
+          ..timestamp = timestamp,
       );
 
       expect(location1, equals(location2));

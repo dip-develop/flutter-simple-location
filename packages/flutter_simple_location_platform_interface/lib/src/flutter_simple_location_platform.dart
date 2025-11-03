@@ -64,17 +64,6 @@ abstract class FlutterSimpleLocationPlatform extends PlatformInterface {
     throw UnimplementedError('getLocationStream() has not been implemented.');
   }
 
-  /// Listens for location change notifications emitted by the platform.
-  ///
-  /// Implementations should emit updates as soon as they arrive from the
-  /// underlying provider, respecting any `settings` and `interval` hints.
-  Stream<LocationData> onLocationChanged({
-    LocationSettings? settings,
-    Duration interval = const Duration(seconds: 5),
-  }) {
-    throw UnimplementedError('onLocationChanged() has not been implemented.');
-  }
-
   /// Checks if location services are enabled on the device.
   ///
   /// Returns `true` if location services are enabled, `false` otherwise.
